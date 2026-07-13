@@ -6,7 +6,12 @@
   margin-inline: auto;
 }
 .page__head { margin-bottom: calc(var(--space) * 1.6); }
-.page__title { font-size: clamp(26px, 4vw, 52px); font-weight: 500; letter-spacing: -0.035em; }
+.page__title {
+  font-family: var(--font-serif);
+  font-size: clamp(30px, 6vw, 72px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
 .page__sub { color: var(--color-text-muted); margin-top: 4px; }
 
 /* ---- shared media cell ---- */
@@ -18,6 +23,42 @@
 .media video,
 .media img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .media .placeholder { position: absolute; inset: 0; }
+
+/* clickable media: hover cue (small "view" plus) + focus ring */
+.media[data-lightbox] { cursor: pointer; }
+.media__cue {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 0;
+  background: rgba(0, 0, 0, 0.28);
+  transition: opacity 0.4s var(--ease);
+  pointer-events: none;
+}
+.media__cue::after {
+  content: "";
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 34px; height: 34px;
+  transform: translate(-50%, -50%);
+  background:
+    linear-gradient(#fff, #fff) center/2px 22px no-repeat,
+    linear-gradient(#fff, #fff) center/22px 2px no-repeat;
+  mix-blend-mode: difference;
+}
+.media[data-lightbox]:hover .media__cue,
+.media[data-lightbox]:focus-visible .media__cue { opacity: 1; }
+.media[data-lightbox]:focus-visible { outline: 1px solid var(--color-text); outline-offset: 3px; }
+
+/* ---- captions: small system-ui, all caps ---- */
+.project__cap { font-family: var(--font-sans); }
+.project__title {
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 13px;
+}
+.project__cap .muted { text-transform: uppercase; letter-spacing: 0.08em; font-size: 12px; }
 
 /* ---- iPhone frame (no dynamic island) — proven calc sizing ---- */
 .phone {
@@ -61,6 +102,26 @@
 .film .media--film { width: 100%; aspect-ratio: 16 / 9; border-radius: 0; }
 .page--full .film .project__cap { padding-inline: clamp(10px, 1.4vw, 18px); margin-top: 18px; }
 
+/* ---- videos page: grid of clickable thumbnails ---- */
+.videos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(24px, 3vw, 48px);
+  padding-inline: var(--space);
+}
+.video-cell {
+  animation: cell-in 0.7s var(--ease) both;
+  animation-delay: var(--d, 0ms);
+}
+.video-cell .media--thumb { width: 100%; aspect-ratio: 16 / 9; }
+.video-cell .media--thumb video { transition: transform 0.6s var(--ease); }
+.video-cell .media--thumb:hover video { transform: scale(1.04); }
+.video-cell .project__cap { margin-top: 14px; }
+
+@media (max-width: 720px) {
+  .videos-grid { grid-template-columns: 1fr; gap: 32px; }
+}
+
 /* ---- designs: composite diagram (animated dashed "marching ants") ---- */
 .composite {
   position: relative;
@@ -74,14 +135,24 @@
   stroke: rgba(255,255,255,0.6);
   stroke-width: 1.5;
   stroke-dasharray: 8 6;
-  animation: ants 1s linear infinite;
+  animation: ants 1s linear infinite, pulse 2.6s ease-in-out infinite;
+}
+.composite .arrow {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 6 5;
+  animation: ants 0.9s linear infinite reverse, pulse 2.2s ease-in-out infinite;
 }
 .composite text {
   fill: #fff;
-  font-size: 15px;
+  font-family: var(--font-serif);
+  font-size: 17px;
   letter-spacing: 0.01em;
 }
 @keyframes ants { to { stroke-dashoffset: -14; } }
+@keyframes pulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
 
 /* caption: what these designs are for (centered) */
 .designs-types {
@@ -96,7 +167,9 @@
   line-height: 1.7;
 }
 
-@media (prefers-reduced-motion: reduce) { .composite .ants { animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .composite .ants, .composite .arrow { animation: none; }
+}
 
 /* ---- designs grid (edge-to-edge mosaic, staggered fade-in, hover zoom) ---- */
 .designs-grid {

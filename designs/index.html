@@ -20,13 +20,22 @@
   <main class="page page--full">
     <!-- animated layout reference (marching-ant dashed lines) -->
     <section class="composite" aria-label="What these designs are: channel layout reference">
-      <svg viewBox="0 0 600 320" role="img" aria-hidden="true">
-        <rect class="ants" x="30" y="16" width="540" height="120" rx="22" />
-        <rect class="ants" x="180" y="156" width="390" height="120" rx="22" />
-        <circle class="ants" cx="92" cy="168" r="56" />
-        <text x="300" y="76" text-anchor="middle" dominant-baseline="middle">banner</text>
-        <text x="92" y="168" text-anchor="middle" dominant-baseline="middle">avatar</text>
-        <text x="375" y="216" text-anchor="middle" dominant-baseline="middle">other pictures</text>
+      <svg viewBox="0 0 600 360" role="img" aria-hidden="true">
+        <!-- zones (marching-ant dashed outlines, always animating) -->
+        <rect class="ants" x="30" y="20" width="540" height="120" rx="22" />
+        <rect class="ants" x="210" y="238" width="360" height="104" rx="18" />
+        <circle class="ants" cx="96" cy="290" r="52" />
+        <!-- always-drifting dashed arrows pointing to each zone -->
+        <path class="arrow" d="M300 210 L300 148" />
+        <path class="arrow" d="M300 148 l-7 12 M300 148 l7 12" />
+        <path class="arrow" d="M150 250 L100 250" />
+        <path class="arrow" d="M100 250 l12 -6 M100 250 l12 6" />
+        <path class="arrow" d="M300 200 L360 240" />
+        <path class="arrow" d="M360 240 l-14 1 M360 240 l-2 -13" />
+        <!-- labels -->
+        <text x="300" y="82" text-anchor="middle" dominant-baseline="middle">banner</text>
+        <text x="300" y="200" text-anchor="middle" dominant-baseline="middle">avatar</text>
+        <text x="390" y="292" text-anchor="middle" dominant-baseline="middle">other pictures</text>
       </svg>
     </section>
 
@@ -45,6 +54,7 @@
   <script src="/js/reveal.js"></script>
   <script src="/js/lightbox.js"></script>
   <script src="/js/render.js"></script>
+  <script src="/js/fx.js"></script>
   <script src="/js/transitions.js"></script>
 </body>
 </html>

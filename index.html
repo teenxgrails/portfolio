@@ -16,49 +16,61 @@
   <main class="dash">
     <nav class="dash__grid" aria-label="Categories">
 
-      <a class="tile tile--websites" href="/websites" data-transition data-reveal>
-        <span class="tile__media">
-          <video autoplay loop muted playsinline preload="metadata" data-autoplay>
+      <a class="tile tile--websites" href="/websites" data-transition data-reveal data-tilt>
+        <i class="tile__corner" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>
+        </i>
+        <span class="tile__media" data-tilt-inner>
+          <video autoplay loop muted playsinline preload="metadata" data-autoplay data-parallax>
             <source src="/assets/videos/websites/teenxgrailed2025/dekstop.mp4" type="video/mp4" />
           </video>
         </span>
-        <span class="tile__label">
+        <span class="tile__label" data-magnetic>
           <span class="tile__name" data-i18n="cat_websites">Websites</span>
           <i class="tile__arrow" aria-hidden="true"></i>
         </span>
       </a>
 
-      <a class="tile tile--programs" href="/programs" data-transition data-reveal>
-        <span class="tile__media tile__media--phone">
+      <a class="tile tile--programs" href="/programs" data-transition data-reveal data-tilt>
+        <i class="tile__corner" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>
+        </i>
+        <span class="tile__media tile__media--phone" data-tilt-inner>
           <div class="phone"><div class="phone__screen"><div class="media media--mobile">
             <video autoplay loop muted playsinline preload="metadata" data-autoplay>
               <source src="/assets/programs/budget/mobile.mp4" type="video/mp4" />
             </video>
           </div></div></div>
         </span>
-        <span class="tile__label">
+        <span class="tile__label" data-magnetic>
           <span class="tile__name" data-i18n="cat_programs">Programs</span>
           <i class="tile__arrow" aria-hidden="true"></i>
         </span>
       </a>
 
-      <a class="tile tile--videos" href="/videos" data-transition data-reveal>
-        <span class="tile__media">
-          <video autoplay loop muted playsinline preload="metadata" data-autoplay>
+      <a class="tile tile--videos" href="/videos" data-transition data-reveal data-tilt>
+        <i class="tile__corner" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>
+        </i>
+        <span class="tile__media" data-tilt-inner>
+          <video autoplay loop muted playsinline preload="metadata" data-autoplay data-parallax>
             <source src="/assets/videos/teenxgrailed2.mp4" type="video/mp4" />
           </video>
         </span>
-        <span class="tile__label">
+        <span class="tile__label" data-magnetic>
           <span class="tile__name" data-i18n="cat_videos">Videos</span>
           <i class="tile__arrow" aria-hidden="true"></i>
         </span>
       </a>
 
-      <a class="tile tile--designs" href="/designs" data-transition data-reveal>
-        <span class="tile__media">
-          <img id="dash-designs" src="/assets/images/designs/061.jpg" alt="" loading="lazy" />
+      <a class="tile tile--designs" href="/designs" data-transition data-reveal data-tilt>
+        <i class="tile__corner" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>
+        </i>
+        <span class="tile__media" data-tilt-inner>
+          <img id="dash-designs" src="/assets/images/designs/061.jpg" alt="" loading="lazy" data-parallax />
         </span>
-        <span class="tile__label">
+        <span class="tile__label" data-magnetic>
           <span class="tile__name">DESIGNS 2022–2023</span>
           <i class="tile__arrow" aria-hidden="true"></i>
         </span>
@@ -70,7 +82,7 @@
       <div class="hero-inner">
         <div class="hero-pos">
           <button class="hero-email" id="hero-email" type="button"
-                  aria-label="Copy contact@ete23.com to clipboard">contact@ete23.com</button>
+                  aria-label="Copy maksym@ete23.com to clipboard">maksym@ete23.com</button>
           <span class="hero-copied" id="hero-copied" aria-hidden="true">copied</span>
         </div>
       </div>
@@ -151,16 +163,18 @@
           }, 1400);
         }
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText("contact@ete23.com").then(done, done);
+          navigator.clipboard.writeText("maksym@ete23.com").then(done, done);
         } else { done(); }
       });
     })();
   </script>
 
+  <script src="/js/loader.js"></script>
   <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
   <script src="/js/i18n.js"></script>
   <script src="/js/scroll-smooth.js"></script>
   <script src="/js/reveal.js"></script>
+  <script src="/js/fx.js"></script>
   <script src="/js/transitions.js"></script>
 </body>
 </html>

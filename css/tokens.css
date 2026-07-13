@@ -37,18 +37,26 @@
   --color-text-muted: #6e6e73;
   --color-divider: #1a1a1c;
   --color-placeholder: #0e0e10;
+  /* single accent — deep red, used sparingly (1–2 spots) */
+  --color-accent: #8b0000;
 
-  /* Helvetica Neue Medium, self-hosted (see @font-face above), tight tracking. */
-  --font: "Helvetica Neue LT", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --fw: 500;
+  /* Type system:
+     - serif (Times New Roman) for large editorial headlines
+     - system-ui sans for small all-caps labels / captions
+     Helvetica Neue kept as a body fallback for existing copy. */
+  --font-serif: "Times New Roman", Times, Georgia, serif;
+  --font-sans: system-ui, -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font: var(--font-sans);
+  --fw: 400;
 
   --fs-email: clamp(36px, 8.5vw, 116px);
   --fs-label: 12px;
   --fs-body: 16px;
   --content-max: 1840px;
 
-  /* motion — minimal */
+  /* motion — heavier, expressive */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --dur: 480ms;
+  --ease-elastic: cubic-bezier(0.16, 1.28, 0.42, 1);
+  --dur: 600ms;
   --space: clamp(18px, 3vw, 44px);
 }

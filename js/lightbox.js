@@ -151,14 +151,25 @@
   });
 
   // ---- delegation: open from any grouped thumb ----
+  function openFrom(el) {
+    const group = el.closest("[data-lightbox-group]");
+    if (!group) return;
+    const list = [...group.querySelectorAll("[data-lightbox]")];
+    open(group, list.indexOf(el), el);
+  }
   document.addEventListener("click", (e) => {
     const el = e.target.closest && e.target.closest("[data-lightbox]");
     if (!el) return;
-    const group = el.closest("[data-lightbox-group]");
-    if (!group) return;
     e.preventDefault();
-    const list = [...group.querySelectorAll("[data-lightbox]")];
-    open(group, list.indexOf(el), el);
+    openFrom(el);
+  });
+  // keyboard: Enter / Space on focusable triggers
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    const el = e.target.closest && e.target.closest("[data-lightbox]");
+    if (!el) return;
+    e.preventDefault();
+    openFrom(el);
   });
 
   window.lightbox = { open, close };
